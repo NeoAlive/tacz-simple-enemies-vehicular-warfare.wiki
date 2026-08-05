@@ -21,3 +21,9 @@ If you have any questions that were left unaswered after reading this wiki, you 
 3. If you've updated from an older version, make sure to **delete** `tacz_sewv-common.toml` as well as `tacz_sewv-client.toml` and finally `tacz_sewv-server.toml`
 4. if none of these steps have helped after saving and loading in the world run the /sewv debug fixConfig for an automated attempt of a config fix.
 **If none of these have helped please run /sewv debug dump and send me latest.log, the dump and if possible the config too.**
+
+**Is it possible to add X addon compat?**: It should work with ALL addons by default that do not add native edits. If you found an incomaptibility use the Issue Tracker!
+
+**Is it possible to add CustomNPC/Recruits compat?**: Unlikely. The mod is explicitly made to work on SimpleEnemyMod because it provides a **simple** foundation to build upon all the complexities Combined Arms runs on.  
+
+**Downgrade/Upgrade!!**: I'm sorry to disappoint but the project depends on many mods that need to co-exist together to function correctly and that is not always the case. 
