@@ -80,3 +80,5 @@ To use a Handheld Radio, select the **frequency** _(defines which category of em
 <img width="1044" height="100" alt="immagine" src="https://github.com/user-attachments/assets/e14e347f-99f6-4912-8eab-381190fc7d2f" />
 
 For AIR vehicles, ORDNANCE will allow you to select the specific ordnance the air vehicle will engage with. leave AUTO for a random roll.
+
+TIP: vehicles can also call for mortar/TOW support if they have a Handheld Radio in inventory
