@@ -59,6 +59,12 @@ Orders description:
 
 For more orders, see the Compat section.
 
+For selecting units, you may use the distinctive ribbon at the bottom of the GUI
+
+<img width="708" height="166" alt="immagine" src="https://github.com/user-attachments/assets/3b9f68cb-ad24-44f4-8927-22f5cda639d0" />
+
+"All" button allows you to select ALL the individual units within range (deselect with NONE), you may also click the unit icon (note: icon depends on what type of vehicle they're driving/piloting, x1 means there are 1 units assigned to the vehicle; it does NOT mean there is 1 plane). Click "Live Sel" to visually select your units in-world.  
+
 ### Handheld Radio
 <img width="500" height="500" alt="immagine" src="https://github.com/user-attachments/assets/49643c9e-ebe2-420c-8f15-e23076e802fa" />
 
