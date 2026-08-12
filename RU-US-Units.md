@@ -21,6 +21,8 @@ PMCs are also marked as Mechanical Engineers when equipped with a "Repair tool" 
 
 ## Medics
 
-<img width="1762" height="891" alt="immagine" src="https://github.com/user-attachments/assets/34e350cb-da08-48be-b6a3-c36dce176d3c" />
+<img width="1000" height="500" alt="immagine" src="https://github.com/user-attachments/assets/34e350cb-da08-48be-b6a3-c36dce176d3c" />
 
 Unlike the Engineers, Medics do not have an offensive role and may not be attacked by enemy units (because they are medics), but they heal their own faction units when in low health. 
+
+PMCs are also marked as Medics when equipped with a medic.
