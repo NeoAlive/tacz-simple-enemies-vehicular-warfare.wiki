@@ -1,7 +1,7 @@
 # Home
 Welcome to the **SBW: Combined Arms** Wiki! I realized during development this project is feature-heavy and should have required a Wiki to help overwhelmed users out there.
 
-If you have any questions that were left unaswered after reading this wiki, you can either reach out in the youtube comments of the Youtube tutorial or DM me on discord #acrylicpainteater!
+If you have any questions that were left unaswered after reading this wiki, you can either reach out in the youtube comments of the Youtube tutorial or reach out on our [Discord](https://discord.gg/Kpaw2AHDzq)!
 
 <img width="1200" height="500" alt="2026-07-23_14 35 51" src="https://github.com/user-attachments/assets/6d4b922f-c56b-40ce-b9c4-7f48bc87ff74" />
 
