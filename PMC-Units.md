@@ -1,60 +1,76 @@
 # Basics
 ## Recruitment
-To start building your own army you need to craft a **Recruitment Bench** from [TACZ: Simple Enemy Mod](https://github.com/NekoYuni/Simple-Enemy-Mod-Public), interact with a handful of emeralds and recruit at least one PMC, or install [PMC Structures](https://www.curseforge.com/minecraft/mc-mods/pmc-structures) to have PMC units spawn naturally in your world! (see more in compat section)
+To start building your own army you need to craft a **Recruitment Bench** from [TACZ: Simple Enemy Mod](https://github.com/NekoYuni/Simple-Enemy-Mod-Public), interact with it using a handful of emeralds, and recruit at least one PMC, or install [PMC Structures](https://www.curseforge.com/minecraft/mc-mods/pmc-structures) to have PMC units spawn naturally in your world! (see more in the compat section)
 
 <img width="1920" height="500" alt="2026-07-23_14 38 26" src="https://github.com/user-attachments/assets/752989e3-240d-47b3-978f-89eb67c5be3f" />
 
 ## Items
-All items in this mod (except for the Vehicle Pool Clipboard for debugging purposes) exist to dispatch controls to your units
+All items in this mod (except the Vehicle Pool Clipboard, used for debugging) exist to dispatch controls to your units.
 
 ### Tactical Data Terminal (TDT)
-
-<img width="333" height="540" alt="immagine" src="https://github.com/user-attachments/assets/e5c3f4db-6c08-47f3-994c-02ee99d76c50" /> 
-
+<img width="333" height="540" alt="immagine" src="https://github.com/user-attachments/assets/e5c3f4db-6c08-47f3-994c-02ee99d76c50" />
 _SEM Command Menu_
 
-You can use the SEM menu which works perfectly fine (Default: CTRL + C) to dispatch orders in a close distance. All commands should be compatible. The native way to dispatch command is using the Tactical Data Terminal (TDT) item which adds more orders on top of the existing ones.
+You can use the SEM menu (Default: CTRL + C), which works perfectly fine, to dispatch orders at close distance, all commands should be compatible. The native way to dispatch commands is using the Tactical Data Terminal (TDT) item, which adds more orders on top of the existing ones.
 
-<img width="1110" height="930" alt="immagine" src="https://github.com/user-attachments/assets/544c5852-4838-49f0-9611-ef9bd63915ee" />
+<img width="555" height="800" alt="immagine" src="https://github.com/user-attachments/assets/b02365dc-8257-491f-b7b7-61bf4f9b331f" />
+_Tactical Data Terminal GUI_
 
-_Tactical Data Terminal GUI in version 1.1.0, to be updated!_
-
-The TDT is divided in various columns ordered by type.
-* **Ground Column** is for Ground vehicles (e.g. Tanks, Cars, IFVs, Anti Air etc.)
-* **Air Column** is dedicated to Air vehicles (Helicopters, Planes, Jets etc.)
-* **Formations Column** is self-described and adds new formation on top of existing ones.
+The TDT is divided into several columns, ordered by type.
+* **ORDERS** - For regular SEM orders.
+* **CREW** - For collective, generic vehicle orders.
+* **AREA** - For area control.
+* **AIR** - Self-descriptive, controls for air.
+* **FORM** - Vehicle/infantry formations.
 
 ***
+
 Orders description:
 
-* Board Vehicle: Units recruited by the player are dispatched to board the vehicle you are pointing at
-* Board As Passenger: Units will board the vehicle after you 
-* Dismount: Self-Described, units within range will dismount from the vehicle.
-* Escort: Allows you to point to another entity and let your units follow it.
-* Patrol: Units selected will patrol a radius of blocks around you and will round robin after a while.
-* Search & Destroy: Similiar to Patrol, but your units will actively seek and scan for enemies around a configurable range. 
-* Dismiss: for persistent tasks (e.g. patrol, cruise, etc.) your units will stop doing what they were tasked.
+**ORDERS**
+* _Hold Position_ - Stops the unit from moving completely and holds position until **Free Fire** is ordered.
+* _Move To..._ - Lets you define a position for units to travel to.
+* _Cease Fire_ - Stops aggroing.
+* _Free Fire_ - Self-descriptive; also used to undo some persistent orders.
+* _Attack That_ - Manually define targets to aggro.
+* _Follow Me_ - Follows the player.
 
-* Takeoff/Refresh Altitude: Orders selected units seated in an helicopter/plane to takeoff. if it's an helicopter that has already took off it will refresh the altitude they are cruising in. This will have no effects on planes.
-* Land: orders your units to land in the block you are pointing at. If you are having issues order to land multiple times.
-* Rappel: Orders your helicopter to heave down and fastrope/rappel the passengers in the block you are pointing at.
+**CREW**
+* _Board Vehicle_ - Selected units will board a vehicle.
+* _Dismount_ - Selected units will dismount a vehicle.
+* _Set Guard_ - Lets you DEFINE a position your units will remember and automatically engage Hold Position at.
+* _Reach Guard_ - Lets your guards REACH the position set by Set Guard.
+* _Escort_ - Same as Follow Me, but delegated to other entities (e.g. selected tanks will follow an entity).
+* _Board as Passenger_ - Units will travel to a vehicle and board after you.
 
-* Wedge/Column/Line etc.: Self-described, Units will form in the opposite direction you're looking at. If you're looking north units will form south.
+**AREA**
+* _Patrol_ - Units patrol a defined radius (default 256 blocks) around a set point and roll position after a random amount of time.
+* _Search & Destroy_ - Units actively search and engage hostiles within a defined radius (default 256 blocks).
+* _Entrench_ - Allows you to select built trenches or foxholes and assign your units there.
+* _Dismiss_ - Dismiss units from persistent orders (e.g. Search and destroy, Entrench, Patrol, Cruise, etc.)
 
-For more orders see Compat section.
+**AIR**
+* _Takeoff/Refresh altitude_ - Triggers Take off sequences for Helicopters and Planes and defines Altitude (HELICOPTERS ONLY, Default 35 blocks)
+* _Land_ - Orders Helicopters/Airplanes to land
+* _Rappel_ - Orders helicopters to quickly dismount all passenger units into the ground.
+
+**FORM**
+* _Self Descriptive Entries_
+
+For more orders, see the Compat section.
 
 ### Handheld Radio
+<img width="500" height="500" alt="immagine" src="https://github.com/user-attachments/assets/49643c9e-ebe2-420c-8f15-e23076e802fa" />
 
-You may use the Handheld Radio to order attacks from emplacements/CAS, for example:
-
+You may use the Handheld Radio to call in attacks from emplacements or CAS at a configurable distance, for example:
 * **Mortars**
 * **TOWs**
-* **Mortars/FCP Mortars**
-* **Artillery (e.g. PLZ 05)**
+* **FCP Mortars**
+* **Artillery (e.g. PLZ-05)**
 * **Aircraft**
 
-To order an attack simply right-click on an **Entity** and your units, depending on their conditions (remember to refill ammo and check health/state) they will fire an attack until it is dead or you explicitly stop targeting with Shift+Right-click.
+To use a Handheld Radio, select the **frequency** _(defines which category of emplacements/units you want to communicate with)_ and define the TARGET, ENTITY lets you select tanks, vehicles, infantry, or entities in general. POSITION is exclusive to AIR and MORTAR, and lets you select a block instead. You may also optionally define DELAY (exclusive to MORTAR, the amount of time a mortar waits before firing shells). "Call Mission" confirms your configuration and selects the block you're pointing at (for POSITION targets), or lets you select entities (for ENTITY targets) by following the Action Bar instructions:
 
+<img width="1044" height="100" alt="immagine" src="https://github.com/user-attachments/assets/e14e347f-99f6-4912-8eab-381190fc7d2f" />
 
-
-
+For AIR vehicles, ORDNANCE will allow you to select the specific ordnance the air vehicle will engage with. leave AUTO for a random roll.
