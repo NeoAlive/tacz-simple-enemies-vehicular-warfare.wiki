@@ -1,29 +1,60 @@
-# Home
-Welcome to the **SBW: Combined Arms** Wiki! I realized during development this project is feature-heavy and should have required a Wiki to help overwhelmed users out there.
+# SBW: Combined Arms
 
-If you have any questions that were left unaswered after reading this wiki, you can either reach out in the youtube comments of the Youtube tutorial or reach out on our [Discord](https://discord.gg/Kpaw2AHDzq)!
+Welcome to the **SBW: Combined Arms** wiki.
 
-<img width="1200" height="500" alt="2026-07-23_14 35 51" src="https://github.com/user-attachments/assets/6d4b922f-c56b-40ce-b9c4-7f48bc87ff74" />
+This mod lets Simple Enemy Mod soldiers fight from Superb Warfare vehicles. You can command your own PMC company. You can dig in with field works. You can call long-range support. The world can also throw RU and US fights at you on its own.
 
+If the feature list feels big, start with [[Getting Started]]. Then open the page that you're looking for depending what you are doing in-game.
+
+Questions left unanswered? Reach out in the YouTube tutorial comments or on [Discord](https://discord.gg/Kpaw2AHDzq).
+
+<img width="1200" height="500" alt="Combined Arms battlefield" src="https://github.com/user-attachments/assets/6d4b922f-c56b-40ce-b9c4-7f48bc87ff74" />
 
 ***
 
-## Q&A
+## Wiki map
 
-**I don't like X thing about the mod!**: Refer to the config section of this wiki! usually most features that are deemed user preference can be handled through the config.
+| Page | Description |
+| --- | --- |
+| [[Getting Started]] | Install, first PMC, first vehicle |
+| [[PMC Units]] | Your army, TDT, radio, quick wheel |
+| [[RU-US Units]] | Enemy and ally factions, engineers, medics |
+| [[Vehicles and Crew]] | Tanks, helis, planes, ships |
+| [[Emplacements and Radio]] | Mortars, TOWs, fire missions |
+| [[Fortifications]] | Trenches, foxholes, sandbags |
+| [[Runway Blocks]] | PMC airfields, clearance, deploy plane |
+| [[Forward Operating Base]] | Your private base (WIP) |
+| [[World Events]] | Convoys, shelling, derelicts |
+| [[Invasion Mode]] | Capture matches, team bases, diplomacy |
+| [[Compat and Addons]] | Xaero map and other optional mods |
+| [[Configuration]] | Settings menu and config files |
+| [[Commands]] | `/sewv` spawn and admin tools |
 
-**This mod makes me lag a lot!**: The project is roughly 70% Combat calculations ran to make battles more realistic. While I did everything i could to make it as efficient as possible some rigs may struggle. If you wish to improve performance there are different options within the server config that allow cuts in quality at the cost of performance. Everything by default is set for the average player. If you're having problems i suggest tuning these values until they're a bit more tolerable.
+***
 
-**My config values won't save!**: This is a big issue within the mod, which is why I've migrated many options to in game commands rather than config. Before reporting the issue please try the following:
-1. Make sure your game is completely closed (even the launcher for safety), use Task Manager if needed
-2. Ensure the values in your field are correctly put
-3. Verify that after editing and closing the text editor, the values that you modified are still there and are not reverting back
-3. If you've updated from an older version, make sure to **delete** `tacz_sewv-common.toml` as well as `tacz_sewv-client.toml` and finally `tacz_sewv-server.toml`
-4. if none of these steps have helped after saving and loading in the world run the /sewv debug fixConfig for an automated attempt of a config fix.
-**If none of these have helped please run /sewv debug dump and send me latest.log, the dump and if possible the config too.**
+## Quick answers
 
-**Is it possible to add X addon compat?**: It should work with ALL addons by default that do not add native edits. If you found an incomaptibility use the Issue Tracker!
+**I do not like how something plays.**  
+Most of that is a toggle. Open [[Configuration]] or press ESC and use **Combined Arms Configuration**.
 
-**Is it possible to add CustomNPC/Recruits compat?**: Unlikely. The mod is explicitly made to work on SimpleEnemyMod because it provides a **simple** foundation to build upon all the complexities Combined Arms runs on.  
+**The game lags a lot with this mod.**  
+Big fights cost CPU. Defaults aim at an average machine. On the Server tab of the config UI you can turn down events and long-range awareness. See [[Configuration]] for the usual performance levers.
 
-**Downgrade/Upgrade!!**: I'm sorry to disappoint but the project depends on many mods that need to co-exist together to function correctly and that is not always the case. 
+**My settings will not stick.**  
+Known headache. Try this before filing a bug:
+1. Fully close Minecraft (and the launcher if needed).
+2. Make sure the value you edited is valid.
+3. Check the file still has your edit after you quit.
+4. After a mod update, delete **`tacz_sewv-server.toml`** (world `serverconfig/`) and **`tacz_sewv-client.toml`** so fresh defaults regenerate. This mod uses SERVER and CLIENT configs only. There is no `tacz_sewv-common.toml` on current builds.
+5. In-world, try `/sewv debug StartConfigFix`.
+
+If that fails, run `/sewv debug dump`. Send `latest.log`. Include the dump file and the config file too.
+
+**Can you add compat for my vehicle addon?**  
+Most Superb Warfare vehicle packs work if they do not rewrite core vehicle behaviour. Report broken ones on the Issue Tracker.
+
+**Will this work with CustomNPC or Recruits?**  
+Unlikely. Combined Arms is built around Simple Enemy Mod units. Other recruit mods are a different foundation.
+
+**Will this get ported?**  
+The only realistic port discussed so far is 1.21.1 NeoForge, after the 1.20.1 version is in a better place.
