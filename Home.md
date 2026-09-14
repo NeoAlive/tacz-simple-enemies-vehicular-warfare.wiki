@@ -19,7 +19,6 @@ Questions left unanswered? Reach out in the YouTube tutorial comments or on [Dis
 | [[Getting Started]] | Install, first PMC, first vehicle |
 | [[PMC Units]] | Your army, TDT, radio, quick wheel |
 | [[RU-US Units]] | Enemy and ally factions, engineers, medics |
-| [[Vehicles and Crew]] | Tanks, helis, planes, ships |
 | [[Emplacements and Radio]] | Mortars, TOWs, fire missions |
 | [[Fortifications]] | Trenches, foxholes, sandbags |
 | [[Runway Blocks]] | PMC airfields, clearance, deploy plane |
