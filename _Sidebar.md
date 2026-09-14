@@ -4,7 +4,6 @@
 * [[Getting Started]]
 * [[PMC Units]]
 * [[RU-US Units]]
-* [[Vehicles and Crew]]
 * [[Emplacements and Radio]]
 * [[Fortifications]]
 * [[Runway Blocks]]
