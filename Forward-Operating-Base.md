@@ -17,7 +17,7 @@ Since they're still Work in Progress, FOB blocks are not on the creative tab yet
 
 ## Setup
 
-1.To start pick a large area where your units can move around, place down a **Quarters Bench**. That creates your FOB.
+1. To start pick a large area where your units can move around, place down a **Quarters Bench**. That creates your FOB.
 2. Place a **Parking Field** and an **Ammo Stockpile** close to the **Quarters Bench**, should be in a default radius of ~50 blocks, Only the owner can place or break FOB pieces.
 3. Open the Quarters Bench and press the **Check Layout** to confirm your placement. Both sub-blocks must be present and inside the 50x50 area or it won't form and ensure The FOB must not overlap another player's FOB.
 
