@@ -1,84 +1,194 @@
-# Basics
+# PMC Units
+
+Your player-owned army. For install order see [[Getting Started]]. For map orders see [[Compat and Addons]] and [[Territory and Advance]].
+
 ## Recruitment
-To start building your own army you need to craft a **Recruitment Bench** from [TACZ: Simple Enemy Mod](https://github.com/NekoYuni/Simple-Enemy-Mod-Public), interact with it using a handful of emeralds, and recruit at least one PMC, or install [PMC Structures](https://www.curseforge.com/minecraft/mc-mods/pmc-structures) to have PMC units spawn naturally in your world! (see more in the compat section)
+
+Craft a **Recruitment Bench** from [TACZ: Simple Enemy Mod](https://github.com/NekoYuni/Simple-Enemy-Mod-Public). Spend emeralds. Recruit at least one PMC.
 
 <img width="1920" height="500" alt="2026-07-23_14 38 26" src="https://github.com/user-attachments/assets/752989e3-240d-47b3-978f-89eb67c5be3f" />
 
 ## Items
-All items in this mod (except the Vehicle Pool Clipboard, used for debugging) exist to dispatch controls to your units.
 
-### Tactical Data Terminal (TDT)
-<img width="333" height="540" alt="immagine" src="https://github.com/user-attachments/assets/e5c3f4db-6c08-47f3-994c-02ee99d76c50" />
-_SEM Command Menu_
+Different items, different jobs. Use them for what they are actually for.
 
-You can use the SEM menu (Default: CTRL + C), which works perfectly fine, to dispatch orders at close distance, all commands should be compatible. The native way to dispatch commands is using the Tactical Data Terminal (TDT) item, which adds more orders on top of the existing ones.
-
-<img width="555" height="800" alt="immagine" src="https://github.com/user-attachments/assets/b02365dc-8257-491f-b7b7-61bf4f9b331f" />
-_Tactical Data Terminal GUI_
-
-The TDT is divided into several columns, ordered by type.
-* **ORDERS** - For regular SEM orders.
-* **CREW** - For collective, generic vehicle orders.
-* **AREA** - For area control.
-* **AIR** - Self-descriptive, controls for air.
-* **FORM** - Vehicle/infantry formations.
+| Item | What it is for |
+| --- | --- |
+| **Tactical Data Terminal** | Carry it and the Quick Command Wheel opens. Left-click it for your company identity. |
+| **Handheld Radio** | Call fire missions. Planes need this if you want them to bomb on command. |
+| **Doctrine Ledger** | Nudge your company toward aggressive or cautious. |
+| **Medal of Honor** | Promote a PMC into a **PMC Commander**. |
+| **Lock** | Tag a vehicle so RU and US infantry will not hijack it. Players and PMC units still can. |
+| **PMC Helmet MICH** | A helmet. Looks the part. |
 
 ***
 
-Orders description:
+## Tactical Data Terminal (TDT)
 
-**ORDERS**
-* _Hold Position_ - Stops the unit from moving completely and holds position until **Free Fire** is ordered.
-* _Move To..._ - Lets you define a position for units to travel to.
-* _Cease Fire_ - Stops aggroing.
-* _Free Fire_ - Self-descriptive; also used to undo some persistent orders.
-* _Attack That_ - Manually define targets to aggro.
-* _Follow Me_ - Follows the player.
+<img width="333" height="540" alt="SEM Command Menu" src="https://github.com/user-attachments/assets/e5c3f4db-6c08-47f3-994c-02ee99d76c50" />
 
-**CREW**
-* _Board Vehicle_ - Selected units will board a vehicle.
-* _Dismount_ - Selected units will dismount a vehicle.
-* _Set Guard_ - Lets you DEFINE a position your units will remember and automatically engage Hold Position at.
-* _Reach Guard_ - Lets your guards REACH the position set by Set Guard.
-* _Escort_ - Same as Follow Me, but delegated to other entities (e.g. selected tanks will follow an entity).
-* _Board as Passenger_ - Units will travel to a vehicle and board after you.
+_SEM Command Menu_
 
-**AREA**
-* _Patrol_ - Units patrol a defined radius (default 256 blocks) around a set point and roll position after a random amount of time.
-* _Search & Destroy_ - Units actively search and engage hostiles within a defined radius (default 256 blocks).
-* _Entrench_ - Allows you to select built trenches or foxholes and assign your units there.
-* _Dismiss_ - Dismiss units from persistent orders (e.g. Search and destroy, Entrench, Patrol, Cruise, etc.)
+Simple Enemy Mod's menu (often **Ctrl + C**) still works up close. Combined Arms keeps those compatible.
 
-**AIR**
-* _Takeoff/Refresh altitude_ - Triggers Take off sequences for Helicopters and Planes and defines Altitude (HELICOPTERS ONLY, Default 35 blocks)
-* _Land_ - Orders Helicopters/Airplanes to land
-* _Rappel_ - Orders helicopters to quickly dismount all passenger units into the ground.
+The terminal used to be a big order screen with tabs. Every one of those orders moved to the **Quick Command Wheel**, so the terminal is now two things: the key that unlocks the wheel, and your **PMC Identity** screen. No terminal in your inventory, no wheel.
 
-**FORM**
-* _Self Descriptive Entries_
+<!-- Old order-screen screenshot, kept for reference until a new Identity screenshot is uploaded.
+<img width="555" height="800" alt="TDT GUI" src="https://github.com/user-attachments/assets/b02365dc-6c08-47f3-994c-02ee99d76c50" />
+-->
 
-For more orders, see the Compat section.
+Press **G**, or left-click the item, to open Identity. It works while you are seated in a vehicle.
 
-For selecting units, you may use the distinctive ribbon at the bottom of the GUI
+* Set a **PMC Company** name (second name line). Apply updates existing units.
+* Pick a **Logo Pool** and logo. Captured vehicles can get that stamp.
+* Full-name pools affect **future** recruits only.
 
-<img width="708" height="166" alt="immagine" src="https://github.com/user-attachments/assets/3b9f68cb-ad24-44f4-8927-22f5cda639d0" />
+***
 
-"All" button allows you to select ALL the individual units within range (deselect with NONE), you may also click the unit icon (note: icon depends on what type of vehicle they're driving/piloting, x1 means there are 1 units assigned to the vehicle; it does NOT mean there is 1 plane). Click "Live Sel" to visually select your units in-world.  
+## Quick Command Wheel
 
-### Handheld Radio
-<img width="500" height="500" alt="immagine" src="https://github.com/user-attachments/assets/49643c9e-ebe2-420c-8f15-e23076e802fa" />
+Hold **comma** (`,`) with a terminal in your inventory. Left-click confirms. Right-click backs out. Let go of comma to close. It works from a vehicle seat too.
 
-You may use the Handheld Radio to call in attacks from emplacements or CAS at a configurable distance, for example:
-* **Mortars**
-* **TOWs**
-* **FCP Mortars**
-* **Artillery (e.g. PLZ-05)**
-* **Aircraft**
+This is where every order lives now, so it is worth learning the wedges:
 
-To use a Handheld Radio, select the **frequency** _(defines which category of emplacements/units you want to communicate with)_ and define the TARGET, ENTITY lets you select tanks, vehicles, infantry, or entities in general. POSITION is exclusive to AIR and MORTAR, and lets you select a block instead. You may also optionally define DELAY (exclusive to MORTAR, the amount of time a mortar waits before firing shells). "Call Mission" confirms your configuration and selects the block you're pointing at (for POSITION targets), or lets you select entities (for ENTITY targets) by following the Action Bar instructions:
+* **General** - Follow, Hold, Move To, Attack That, Cease Fire, Free Fire, Escort, Set Guard, Reach Guard. **Revive Call** shows up if PlayerRevive is installed.
+* **Crew** - Board, Board as Passenger, Board Queued, Dismount, Bail Out, Tow.
+* **Land** - Entrench, Refill, Route to FOB.
+* **Air** - Takeoff / Retrim, Landing (planes), Land at Helipad, Emergency Land, Rappel Crew, Rappel Self, Paratroop.
+* **Procedures** - Evacuation, Search & Destroy, Patrol, Dismiss.
+* **Formation** - Wedge, Column, Line, Echelon L, Echelon R.
+* **Platoon** - Join Platoon, Exit Platoon, Toggle Orders.
+* **Support** - Carpet Bomb, Anti Ground Missile, Cannon, Artillery Fire, Mortar Shelling. Only appears if you have a radio (or you are in creative).
+* **Select** - Only appears when there is somebody to pick. See below.
+* **Cancel**
 
-<img width="1044" height="100" alt="immagine" src="https://github.com/user-attachments/assets/e14e347f-99f6-4912-8eab-381190fc7d2f" />
+### Who gets the order
 
-For AIR vehicles, ORDNANCE will allow you to select the specific ordnance the air vehicle will engage with. leave AUTO for a random roll.
+With nothing selected, an order goes to the PMCs near you. That is how the wheel always worked. The moment you select someone, the order goes to exactly those units instead, however far away they are.
 
-TIP: vehicles can also call for mortar/TOW support if they have a Handheld Radio in inventory
+While the wheel is open, **A** selects everyone (press it again to clear), **N** clears the selection, and **L** starts **Live Select**. Live Select closes the wheel. Left-click your units or crewed vehicles in the world, then right-click to confirm. Open the wheel again and your orders go to them. The **Select** wedge picks whole groups instead, one entry per platoon and one per kind of vehicle around you. It stays open when you click, so you can tick several groups and then back out to give the order. The selection bar on the wheel always tells you which of the two you are about to order: your selection, or whoever is nearby.
+
+<!-- Old TDT selection ribbon screenshot. The ribbon is gone (A / N / L and the Select wedge replace it).
+<img width="708" height="166" alt="TDT selection ribbon" src="https://github.com/user-attachments/assets/3b9f68cb-ad24-44f4-8927-22f5cda639d0" />
+-->
+
+Selecting a gunner or a passenger orders the vehicle they are riding in. You do not have to hunt for the driver.
+
+### Crew orders
+
+**Board** sends on-foot PMCs into the vehicle you are looking at (a mortar or a TOW works too). **Board as Passenger** does the same but leaves the driver seat alone, which is what you want if you plan to drive. **Board Queued** is the "look at several hulls, then send people" version. **Dismount** gets them out. **Bail Out** is not a calm dismount: everyone grabs a parachute and jumps clear.
+
+**Tow** arms a pick. Left-click the stuck vehicle, then left-click the one that will pull it. Emplacements and aircraft cannot tow.
+
+### Orders that need a click
+
+**Escort** and **Set Guard** arm a pick too. For Escort, left-click the vehicle they should stick beside. For Set Guard, left-click the block the vehicle crews should remember as their guard post. **Reach Guard** sends them back there later and they hold. Right-click cancels any pick. Guard posts are for vehicle crews.
+
+### Area tasks
+
+**Patrol** wanders a radius around you. **Search & Destroy** hunts hostiles inside a radius, each unit taking its own slice, and the first contact pulls the whole group onto that target. Both now work for infantry on foot, ground vehicles and helicopters. Helicopters fly the same waypoints and hover at each one, and a parked helicopter takes off by itself. Planes stay out of it.
+
+Hover Patrol or Search & Destroy and **Ctrl + scroll** to change the radius. Default is **256** blocks, anywhere from 48 to 1024. Hold Shift as well for bigger steps.
+
+**Dismiss** clears patrol, search, entrench, and cruise. This is **not** vehicle dismount.
+
+Cruise is a route you plot on [[Compat and Addons|Xaero's World Map]], for ground crews only.
+
+### Air
+
+**Takeoff / Retrim** works for helicopters and planes. Hover it and **Ctrl + scroll** to set the cruise height, between 30 and 50 blocks (default **35**). Press it again to retrim someone already flying.
+
+**Landing** sends planes to the nearest cleared runway. Aim at a distant airfield if you want that one instead. **Land at Helipad** does the same for helicopters with a cleared pad. **Emergency Land** puts them down on nearby flat ground. Ugly, but they get down.
+
+**Rappel Crew** has a helicopter drop the passengers who are not the crew (or everyone aboard your own helicopter, if you fly it and the setting allows). **Rappel Self** is you going down the rope. **Paratroop** drops the same seats with parachutes while the pilot and gunners stay aboard.
+
+Do not send a helicopter to a runway. Do not send a plane to a helipad. They will refuse.
+
+### Platoon
+
+**Join Platoon** asks you to click a Commander after picking the units. **Exit Platoon** takes them out. **Toggle Orders** lets the Commander start handing out its own standing orders, or stops it.
+
+### Cancel
+
+**Cancel** drops whoever it reaches back to Free Fire. Area tasks, boarding, entrenching, escort, tows and fire missions all get cleared. Nobody is dismounted. With nothing selected it also stands down every fire mission you called within radio range, so an artillery battery that is still shelling a grid you no longer care about actually stops.
+
+### Queue
+
+Middle-click or Tab turns queue mode on. Orders line up instead of firing one at a time. Scroll down skips the current step. Support shots do not wait in line. They go out immediately.
+
+Units you posted on a [[Territory and Advance|territory front]] will not answer the wheel. That is on purpose. They belong to the map tools until you pull them off.
+
+### Formations
+
+Open the Formation wedge. A white outline shows how the group will sit.
+
+* **Scroll** stretches length.
+* **Shift + Scroll** stretches width.
+* **Ctrl + Scroll** filters Infantry / Ground / Ship.
+* **Hold Alt** plants the formation where you stand instead of following you.
+
+They line up on the way you are looking, snapped to the nearest 45 degrees. Everyone in the order has to be the same kind of thing. All on foot. All ground vehicles. All ships. Mix them and it fails. Helicopters and planes cannot join this. If bodies overlap, grow width or length.
+
+When someone dies or hops out, the rest close the gap on their own.
+
+***
+
+## Handheld Radio
+
+<img width="500" height="500" alt="Handheld Radio" src="https://github.com/user-attachments/assets/49643c9e-ebe2-420c-8f15-e23076e802fa" />
+
+Pick a **frequency**:
+
+* **MORTAR**
+* **TOW**
+* **ARTILLERY**
+* **AIR**
+
+Then pick a target mode:
+
+* **ENTITY** works for every band.
+* **POSITION** works for mortar, artillery, and air.
+* **DELAY** is mortar only. On the wheel, hover Mortar Shelling and **Ctrl + scroll** to change the wait.
+* **ORDNANCE** is air only (or leave AUTO).
+
+Press **Call Mission**. Follow the action-bar prompts. Sneak-use stands the mission down.
+
+Hold **Z** with the radio out to zoom and rangefind. Scroll to change magnification.
+
+A PMC carrying a radio will phone in contacts on its own. More detail: [[Emplacements and Radio]].
+
+***
+
+## Support roles
+
+PMC roles come from what they are holding. They are not separate unit types. A "medic" who picks up a rifle is a rifleman again.
+
+| Holding | Role |
+| --- | --- |
+| Medical kit | **Medic**. Heals allies when nobody is in a fight. |
+| Repair tool | **Mechanical engineer**. Repairs vehicles. Shoots infantry if they have a sidearm. |
+| Military shovel | **Combat engineer**. Digs foxholes. Fights with a sidearm. |
+| Handheld Radio | Can designate fire missions. |
+
+With **PlayerRevive** installed, PMCs can go **downed** instead of dying. Allied medics or you can revive them. While **you** are downed, the wheel's **Revive Call** sends the nearest owned PMC to help.
+
+***
+
+## Notifications
+
+Tickets stack near the top of the screen. Newest on top. Older ones peek out underneath.
+
+You will see PMC deaths, vehicles dying, ammo running out, and world events with a name and coordinates. Event tickets are blue for the usual fights and red for the ones that come at you (shelling, invasion, a derelict sitting on your lawn).
+
+Order replies are short now. They name who you ordered and what they are doing, and a refusal tells you why nobody moved.
+
+How long they stay and how many show at once is under Overlay in [[Configuration]]. There is a **Dismiss HUD Notification** key. It starts unbound.
+
+***
+
+## Also useful
+
+- [[Vehicles and Crew]] once they are mounted
+- [[Fortifications]] for digging in
+- [[Forward Operating Base]] for a private base
+- [[Commands]] for `/sewv spawn pmc …`
