@@ -1,46 +1,88 @@
 # Compat and Addons
 
-| Mod | Side | Description |
-| --- | --- | --- |
-| **Xaero's World Map** | Both | EXTREMELY RECOMMENDED, compatibility and dispatch commands through maps RTS style. |
-| **Komodo** | Client | Faster Superb Warfare vehicle rendering. Only supported on *0.8.9* |
-| **PlayerRevive** | Both | Downed players and PMCs. |
-| **Open Parties and Claims** | Both | Various integrations such as an exclusive 'Sweep and Claim' command as well as diplomacy system. |
-| **Configured** | Client | Recommended Config UI |
-| **Extermination** | Both | Balancing tweaks. |
-| **Enhanced Falling Trees** | Both | Vehicles can fell trees with this mod. |
+| Mod | What you get |
+| --- | --- |
+| **Xaero's World Map** | Markers, map orders, cruise routes. Strongly recommended. With OpenPAC, also unlocks [[Territory and Advance]]. |
+| **Open Parties and Claims** | Claims, diplomacy, Sweep and Claim, the territory panel. |
+| **PlayerRevive** | Downed players and PMCs. Revive Call on the wheel. |
+| **Berezka** + `berezka_api` | Army camps that can spawn crewed vehicles. |
+| **Limitless Vehicles** | Whilst the project is based on SBW, LV is also included in basic compatibility. |
+| **Neo Arms** | Aircraft carrier flight ops. See [[Runway Blocks]]. |
+| **Komodo** | Smoother Superb Warfare vehicle rendering. Parked AI crews can go idle on the GPU. |
+| **Coltan + GemRender** | W.I.P compat reserved to Discord Testers and dev, draw path that gains at LEAST 30% more FPS |
+| **Configured** | Extra config UI if you like that style. Combined Arms already has its own menu. |
+| **Enhanced Falling Trees** | Vehicles knock whole trees instead of eating a trunk and stopping. |
+| **Corpse** | Dead units leave a lootable body when that mod is present. |
+| **MineColonies** | A few tweaks related to events and targeting |
 
-The project also includes tweaks on its side to make sure it works with other vehicle mods, but to use them with Combined Arms you have to use `/sewv pool` and include them manually in their respective factions.
+Superb Warfare vehicle packs (`fcp`, `mcsp`, `vvp`, `ashvehicle`, and friends) work if they do not rewrite how vehicles behave. Add their ids with `/sewv pool`. Combined Arms will not invent them for you.
 
-**Berezka / army structure packs are not supported** on current builds due to the way Berezka API spawns units.
+NOTE: **Doggie's New Vehicle** hulls cannot take NPC crews due to a technical limitation which is why Board orders refuse them. You can still drive those yourself of course.
 
 ***
 
 ## Xaero's World Map
 
-With Xaero installed you get a lot more command reach, as i said RTS style commands. 
+Install it and you get reach. Orders from the map, markers that stay when the vehicle is outside your view distance, cruise routes you plot by clicking.
 
 ### Markers
 
-* Your owned crewed vehicles show as **OWN** markers even when far away (server sync, not only nearby entities).
-* Hostile and friendly hulls can appear when spotted (near you, or near one of your own crews).
-* Mortars show when claimed by a crew.
-* FOB command posts can show a marker while WIP.
+* Your owned crewed vehicles show as **OWN** even when far away.
+* Hostile and friendly hulls appear when spotted (near you, or near one of your own crews).
+* Mortars show when a crew has claimed them.
+* FOB command posts can show.
+* Cleared helipads and runways can show.
+
+Symbols stay upright. A short line on the icon is the heading. If fog of war is on, a distant contact starts as **Unknown** until your people get a better look.
 
 Toggle drawing with **]** (default).
+
+Right-click an owned marker for move, hold, free fire, cease fire, takeoff, patrol, search. Cruise is a plotted route: left-click lays nodes, right-click drops the nearest one, then confirm. A cruise is the one job a contact does not steal. They fight from the route.
+
+See [[Territory and Advance]] for the frontline panel.
+
+***
+
+## Berezka
+
+Supported in the latest versions, as long as `berezka_api` is installed and **structure vehicles** are on.
+
+Matching camps can spawn crewed, fuelled ground vehicles **outside** the building. PMC structures get ownerless PMC defenders if ambient PMC spawns are on. The count grows with world age up to a cap.
+
+Grace period and the ambient spawn switch both block this. Easy Mode also affects this.
+
+***
+
+## Limitless Vehicles
+
+Ids go in the regular **ground / surface / rotor** pools. There is a pack preset that fills the 0.6.0 set.
+
+LV use is supported but not recommended since it has not been tested, do not expect great things.
 
 ***
 
 ## PlayerRevive
 
-Install **PlayerRevive** if you want bleed-out instead of instant death for PMCs.
-With this mod PMC units can go downed. but RU and US still die normally. While you are downed, open the Quick Wheel **General** category and use **Revive Call** to send the nearest owned PMC to revive you.
+Install it if you want bleed-out instead of instant death for PMCs. RU and US still die normally. While you are downed, open the wheel **General** wedge and use **Revive Call**.
+
+***
+
+## Diplomacy
+
+With OpenPAC you can mark other players' PMC companies as ally or enemy:
+
+```
+/sewv diplomacy list
+/sewv diplomacy add <ally|enemy> <faction…>
+/sewv diplomacy remove <faction…>
+```
 
 ***
 
 ## Related
 
 - [[Getting Started]]
-- [[PMC Units]] for TDT and wheel overlap
-- [[Forward Operating Base]] for the FOB map marker note
-- [[Configuration]] for map sync and soft-compat toggles
+- [[PMC Units]] for the terminal and the wheel
+- [[Territory and Advance]] for the map table
+- [[Forward Operating Base]] for the FOB marker
+- [[Configuration]] for map sync and the compat toggles
