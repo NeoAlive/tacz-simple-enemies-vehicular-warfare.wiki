@@ -1,21 +1,24 @@
 # Runway Blocks
 
-A **Runway Marker** is how you give PMC planes a real airfield. Without a cleared strip aircraft still fly but landing and parking get messy very quickly. with one they know where to touch down and and they know where to park and takeoff.
+Planes benefit from a runway. Helicopters benefit from a helipad instead. Mix those up and they will refuse naturally,
 
-Place the marker near a VERY flat area you want to use. The block itself is only the control point where you can manage everything whilst the runway is the flat area you mark with two corners.
+The blocks themselves are only the control points. The actual strip or pad is the flat ground you mark.
 
 ***
 
-## Defining the Runway
+## Runway Marker
 
-Setting it up can be overwhelming at first but once you understand what each option does it will become very easy, to start:
-1. Flatten a long rectangle of ground where you want your planes to land and takeoff, it should be abundantly large. the long side should be a minimum of at least **64** blocks. It should also be about **3 times** longer than it is wide. Clear the air one block above the pad too. Trees or fences or random junk sitting on the strip will fail clearance. **You can check what's blocking or the shape of your runway by turning on the preview button.**
-2. Place the **Runway Marker** somewhere sensible next to that pad (it does not have to sit on the center line).
+Without a cleared strip, aircraft still fly. Landing and parking get messy very quickly. With one they know where to touch down, where to park, where to roll and so on.
+
+### Defining the strip
+
+1. Flatten a long rectangle. The long side should be at least **64** blocks. It should also be about **3 times** longer than it is wide. Clear the air one block above the pad. Anything sitting on the strip fails clearance. Turn on the preview if you want to see the shape.
+2. Place the **Runway Marker** next to that pad. It does not have to sit on the center line.
 3. Right-click the marker to open the **Airport** screen.
-4. Type the two opposite corners of the strip (**X1/Z1** and **X2/Z2**). Think of them as the far corners of a flat rectangle on the ground. Both corners use the marker's height for the pad level.
-6. Press **Check Clearance**. If it passes, the dish on the marker starts spinning. That means the strip is live and the runway is defined, if you have Xaero's map installed you can see the runway appear on the map.
+4. Type the two opposite corners of the strip (**X1/Z1** and **X2/Z2**). Think of them as the far corners of a flat rectangle. Both corners use the marker's height for the pad level.
+5. Press **Check Clearance**. If it passes, the dish starts spinning. The strip is live. With Xaero installed you can see it on the map.
 
-If Check Clearance fails, read what it says. Common fixes:
+If Check Clearance fails, read what it says.
 
 | Message | What to do |
 | --- | --- |
@@ -24,13 +27,11 @@ If Check Clearance fails, read what it says. Common fixes:
 | Too large | Shrink the footprint. Huge typos get refused on purpose. |
 | Blocked at … | Clear whatever is sitting in the air column above the pad at that spot. |
 
-You can press **Flip Start End** if you want parking and approaches to prefer the other end of the same strip. If one approach is ugly (hillside, tall trees and so on), the check still prefers the clearer end when it can.
+**Flip Start End** swaps which end they prefer for parking and approaches. If one end is a hillside, the check will pick the clearer one when it can.
 
-***
+### Parking and takeoff
 
-## Parking and takeoff
-
-Once cleared, the strip is split into parking slots plus a takeoff / landing run. The diagram in the GUI shows this. Sliders let you tune **this** runway only:
+Once cleared, the strip splits into parking slots plus a takeoff and landing run. The diagram in the GUI shows this. Sliders on **this** runway only:
 
 | Slider | Effect |
 | --- | --- |
@@ -38,24 +39,51 @@ Once cleared, the strip is split into parking slots plus a takeoff / landing run
 | **Gap between slots** | Extra space between parked planes. |
 | **Extra takeoff run** | Leaves more rolling room at the far end. Costs parking space. |
 
-These are mostly tunable for cosmetic purposes or clipping issues (if for example you're using a large plane like a AC-130H).
-When you press Check Clearance on a strip that already has planes sitting on it, nearby aircraft get shuffled into free slots so they are not piled on each other.
+These exist for clipping (an AC-130H is not a Cessna). When you press Check Clearance on a strip that already has planes sitting on it, nearby aircraft get shuffled into free slots so they are not piled on each other.
 
-***
-
-## Deploy Plane
+### Deploy Plane
 
 Hold a **vehicle container** that holds a plane in your main hand. Open the airport GUI on a **cleared** strip. Press **Deploy Plane**.
 
-The plane comes out empty (no crew, naturally) and parks in the next free slot, lined up with the strip. Board your PMCs as usual after that. The aircraft must be allowed in the **PMC plane pool** (`/sewv pool`), or deploy refuses it.
+The plane comes out empty and parks in the next free slot, lined up with the strip. Board your PMCs after that. The aircraft has to be in the **PMC plane pool** (`/sewv pool`) or deploy refuses it.
 
-There is a debug config that can spawn a crewed plane instead. Leave that off for normal play.
+***
+
+## Helipad
+
+Helicopters do not use the runway. They use this.
+
+Craft a **Helipad** (yellow concrete pattern) or grab it from the Combined Arms creative tab. Place it on flat ground. It occupies a **3×3**. If something is in the way you get the blocked coordinates.
+
+Right-click the **center** block. Press **Check Clearance**. It wants the 3×3 footprint plus **50 blocks** of open air above. Until you check it, AI pilots will not treat it as a landing spot. World-generated pads (forest, desert) still need that click.
+
+Then **Land at Helipad** from the wheel's Air wedge. Nearest cleared, free pad in range wins. If every pad is occupied you get a message.
+
+With Xaero, a cleared pad shows on the map.
+
+A helipad has nothing to do with your FOB. You can put one next to a base. You do not have to.
+
+***
+
+## Aircraft carrier
+
+Needs **Neo Arms**. Sit in the carrier. Open **Carrier Flight Ops** (own keybind, listed when Neo Arms is present).
+
+The carrier has two modes from Neo Arms itself (default **J**):
+
+* **STATIC** - deck is a runway. Deploy packed planes onto slots. PMC planes can land here.
+* **DYNAMIC** - the ship is a ship. Flight ops stay closed until you switch back.
+
+You have to be seated. You have to hold a packed plane container to deploy. The deck strip has to exist.
+
+Helicopters still want a helipad. The deck is for planes.
 
 ***
 
 ## Related
 
-- [[PMC Units]] for Land / Takeoff on the TDT and Quick Wheel
-- [[Compat and Addons]] for map landing orders with Xaero
-- [[Configuration]] for strip size rules and landing search range
+- [[PMC Units]] for Landing and Takeoff on the wheel
+- [[Vehicles and Crew]] for what happens after they are airborne
+- [[Compat and Addons]] for map landing orders
+- [[Configuration]] for strip size and landing search range
 - [[Commands]] for `/sewv pool` if Deploy Plane says the aircraft is not pooled
