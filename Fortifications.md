@@ -1,49 +1,62 @@
 # Fortifications
 
-Combined Arms adds field works so infantry can dig in instead of standing in the open. You can order PMC units into them. RU and US look for a free position when they are idle. A combat engineer can dig one if nobody built anything.
+Field works let infantry dig in instead of standing in the open. You can order PMCs into them, idle RU and US soldiers look for a free position on their own, and combat engineers dig new ones.
 
 ***
 
 ## Blocks
 
-| Block | Role |
+| Block | What it does |
 | --- | --- |
-| **Trench** | Connectible fighting positions |
-| **Foxhole** | Compact dig-in. Only combat engineers dig these in the field. You can still place the block. |
-| **Sandbag** | A seat with a bit of resistance. Looks right. Craft with 4 sand and 2 string. |
-| **Emplacement pad** | Pad for a static weapon. Feeds a TOW or a mortar. |
-| **Runway** | Planes. See [[Runway Blocks]]. |
-| **Helipad** | Helicopters. Same page. |
-| **Capture point / Team base** | See [[Invasion Mode]]. |
+| **Trench** | Fighting positions that connect to each other. |
+| **Foxhole** | A small dug-in spot. In the field only combat engineers dig these, but you can place the block yourself. |
+| **Sandbag** | A seat with a bit of protection. Crafted from 4 sand and 2 string. |
+| **Emplacement Pad** | Goes under a mortar or TOW and holds extra ammo for it. |
+| **Runway Marker** and **Helipad** | For aircraft. See [[Runway Blocks]]. |
+| **Capture Point** and **Team Base** | For matches. See [[Invasion Mode]]. |
 
-The Combined Arms creative tab has the player ones. `trench_x_cross` is a junction piece for people building maps. `/give` only.
+They are all in the Combined Arms creative tab. The **Trench Cross** junction piece is for map builders and only comes from `/give`.
 
 ***
 
-## Orders and AI
+## Orders
 
-**Entrench** (on the wheel's Land wedge) assigns selected PMCs into the fighting position you point at. They take a free weapon first, then sit. **Dismiss** clears that job. It is not vehicle dismount and it is not Free Fire.
+**Entrench** (Land group on the wheel) sends your PMCs into the trench or sandbags under your crosshair. Aim at nothing and they fill the nearest trench line. **Dismiss** takes them out of it. That is not a vehicle dismount and not Free Fire.
 
-Idle **RU / US** auto-seek free sandbags. They also claim free trenches and pads. Leave an empty line near them and it will not stay empty.
+**Cover and Hold** (Procedures group) works without any blocks at all. Your units find natural cover near your crosshair and fire from it, for the time you scroll in or until the next order. If there is no cover, they hold in the open and tell you so.
 
-You can turn the auto-seek off in settings if it is eating positions you wanted for yourself.
+Idle **RU and US** soldiers claim free sandbags, trenches and emplacements by themselves. Leave an empty line near them and it will not stay empty. You can turn that off in the settings if they keep taking positions you wanted.
+
+***
+
+## Minefields
+
+Give a combat engineer (a PMC with a **military shovel** in hand) some mines and use **Deploy Minefield** from the wheel's Land group. The engineers walk out and lay them between you and where the enemy is likely to come from. Aim at a spot within about 48 blocks to lay the field around it; aim further and it goes around the engineers instead.
+
+* **Scroll** picks the mine, or **Auto** to use whatever they carry.
+* **Alt + scroll** picks the shape: Line, Wedge, Ring, Echelon Left, Echelon Right, or **Auto**.
+
+On Auto, mines go in a staggered line across the enemy's approach, claymores go in a wedge pointing at the enemy, and with no enemy known the field rings the spot. Buried mines need dry, solid ground. Wall charges need a solid face to mount on.
+
+One order lays up to 16 mines across all the engineers it reaches. Mines your PMCs lay will not go off on your own side.
+
+Which items count as mines is the **Mines** list in `/sewv pool`. By default that is Superb Warfare's TM-62, BLU-43, Claymore and EDD.
 
 ***
 
 ## Engineers
 
-**Combat engineers** (the dedicated RU/US type, or a PMC with a **military shovel**) dig foxholes. Players can place foxhole blocks too.
+**Combat engineers** (the RU and US unit, or a PMC with a **military shovel**) dig foxholes and lay mines.
 
-**Mechanical engineers** (dedicated RU/US type, or a PMC with a **repair tool**) repair damaged allied vehicles. RU/US ones may deploy kamikaze drones. That toggle lives in settings.
+**Mechanical engineers** (the RU and US unit, or a PMC with a **repair tool**) repair damaged friendly vehicles. The RU and US ones also fly kamikaze drones.
 
-See [[RU-US Units]] for the pictures.
+See [[RU-US Units]] for pictures.
 
 ***
 
 ## Related
 
-- [[PMC Units]] for Entrench
-- [[Forward Operating Base]] for a permanent player base (different system)
-- [[Configuration]] for the related toggles
-- [[Invasion Mode]] for capture and team-base blocks
+- [[Quick Command Wheel]] for Entrench, Cover and Hold and Deploy Minefield
+- [[Forward Operating Base]] for a permanent base (a different system)
+- [[Invasion Mode]] for capture points and team bases
 - [[Runway Blocks]] for airfields
