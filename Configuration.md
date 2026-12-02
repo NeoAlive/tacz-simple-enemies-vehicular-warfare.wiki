@@ -1,127 +1,116 @@
 # Configuration
 
-## Easiest path: in-game menu
+## The settings menu
 
-Press **ESC**, then **Combined Arms Configuration** at the top of the pause menu. `/sewv configui` opens the same thing.
+Press **ESC** and click **Combined Arms Settings**, just under Back to Game. `/sewv configui` opens the same screen.
 
-The home screen has search, **Essentials**, Server Settings, Client Settings as well as (for operator players) **Tools**.
+The home screen has a search bar, **Essentials**, **Server Settings**, **Client Settings** and, for operators, **Tools**.
 
-**Essentials** is the page most people want. Difficulty and firing, units, world and events, display. Easy Mode lives here. So does the grace period length.
+* **Essentials** gathers the settings most people change: difficulty and firing, units, world and events, and display. Easy Mode and the grace period length are here.
+* **Server Settings** is split into categories (Events, Crew AI, Flight, Indirect fire, FOB, Map, Spawn Zones, Balancing and so on). Changing these needs operator permission.
+* **Client Settings** are yours alone: overlay, map markers, sounds, rendering.
+* **Advanced** on a category page shows the performance and debug options. Leave it off unless you are chasing lag or a bug.
+* **Tools** opens the vehicle pools, the misc lists, the target priority editor and the spawn zone map.
 
-**Advanced** on a category page unhides the performance knobs and the debug switches. Leave it off unless you are hunting lag or a bug.
-
-**Tools** (ops) opens the vehicle pools, the misc/armor lists, and the target-priority editor. Unit loadouts are a separate command: `/sewv pool weapons`.
-
-Server values need operator permission. Everyone can edit their own client options.
+Hover any setting to see what it does, its default and its range.
 
 ***
 
 ## Easy Mode
 
-One master switch designed for players who prefer a more chill experience. Off leaves your difficulty alone. On applies the options underneath (Balancing category, also mirrored on Essentials).
+One switch for a more relaxed game. Off, nothing changes. On, it applies the options under it (Balancing category, also on Essentials). You can leave it on and turn individual options off if some of them bother you.
 
-This option is designed for players that want a more survival friendly experience instead of a sandbox-oriented one. The game essentially gets slower and enemy behavior gets much more stupid. on your side you will also get buffs.
+Every option is aimed at a side: the hostile side gets weaker, and you and your own PMC company get tougher. Your own crews are never slowed down.
 
-You can leave the master on and flip individual options if some of them are bugging you off.
+**The world calms down.** No mortar shelling of your base, no large multi-vehicle battles, distant fights stay infantry only, and no village or Berezka tanks. Events come about half as often, field smaller squads and ramp up more slowly.
+
+Enemy vehicles' shots scatter about three times wider and they fire about a third as often. They wait a few seconds after spotting a new target before shooting, their turrets turn at about half speed, their vehicles drive slower, and they look for you less often and over a shorter range. They are also less sure of themselves, so expect more retreating, smoke and cover and less flanking. Mortars, TOWs, missile systems and artillery reload slower and scatter wider. RU and US vehicles use real fuel and ammo, and the crew bails once it runs dry. Dismounting squads carry at most one anti-tank gunner, with a shorter range and a shakier aim. No drones, no built-in radio for RU and US, and fewer support calls from closer in.
+
+Hostile riflemen react slower, fire short, slow, wide bursts, rarely throw grenades, have less health and do less damage.
+
+Hostile damage to you is cut to a quarter by default, with explosions halved again. Vehicles crewed by you or your PMCs take half damage from hostiles. Your PMCs get 50% more health and take less damage. Enemies who are targeting you glow, so you can see who is about to ruin your day. The AI prefers other targets over you, and for a minute after you respawn they leave you alone (shooting at them ends that early).
 
 ***
 
 ## Gathering Storm (grace period)
 
-Your enemies are giving you time to prepare, how thoughtful, but not much. you will have a very short amount of days to round up your forces and fight back, because unless you disabled events, they *will* start spawning around you.
+New worlds start with a few in-game days of peace, **5** by default, to give you time to prepare before events start. Spawn eggs and `/sewv spawn` still work, and you can recruit and prepare as normal.
 
-New worlds start with a few in-game days of peace. Default is **5**. Sleeping and `/time add` eat the clock. `/time set` backwards does not give the days back.
-
-While it is active, automatic ambient spawns stay off. Events, village tanks, Berezka garrisons. Spawn eggs and `/sewv spawn` still work. You can still recruit and prepare for the event.
-
-Commands for operators:
-
-```
-/sewv graceperiod query
-/sewv graceperiod start 5
-/sewv graceperiod stop
-```
+Operators can also control it with `/sewv graceperiod` (see [[Commands]]).
 
 ***
 
 ## Config files
 
-Files still exist. `tacz_sewv-server.toml` under the world's `serverconfig/`, `tacz_sewv-client.toml` under `config/`. Prefer the menu. Files remain useful for modpack defaults.
+The files are still there: `tacz_sewv-server.toml` in the world's `serverconfig/` folder and `tacz_sewv-client.toml` in `config/`. The menu is easier, but the files are useful for modpack defaults. A `tacz_sewv-common.toml` is left over from an older version and is no longer read.
 
-If you still have `tacz_sewv-common.toml`, it is leftover from an older build. Current Combined Arms counts SERVER and CLIENT only.
+Changing a default in a new version does not change a file that already exists. Delete the file if you want the new defaults.
 
-Vehicle spawn **pools** are edited with `/sewv pool`, not the old toml lists. Armor lists live under `/sewv pool misc`.
-
-***
-
-## What the server sections actually mean
-
-You do not need to open the toml. If you do:
-
-| Section | Description |
-| --- | --- |
-| **`events`** | Master enable and chances for world fights |
-| **`resources`** | Infinite RU/US energy and ammo. Death drops. |
-| **`npc_armor`** | Equip armor on SEM units |
-| **`crew_ai`** | Fire rate, smoke, IFV and rider dumps, auto-board, drones, cover |
-| **`command` / `platoon`** | Command range. Formation cohesion. |
-| **`flight_ai`** | Helicopter and plane heights. Rappel. Decoys. |
-| **`mortar_ai`** | Mortar timing. Chunk loading. |
-| **`chunk_tickets`** | How long-range chunk loading behaves near players |
-| **`unit_lod`** | Distance AI throttling |
-| **`structures`** | World-generated outposts on or off |
-| **`voicelines` / overlay** | In-vehicle voice lines. Order feedback. Notifications. |
-| **`map`** | Xaero sync. Spot radius. Fog of war. |
-| **`invasion`** | Invasion mode knobs |
-| **`doctrine`** | How bold or cautious crews feel |
-| **`fob`** | FOB sizes and threat |
-| **`balancing`** | Easy Mode and its children |
+Vehicle **pools** are not in the files; they are edited with `/sewv pool` and saved per world.
 
 ***
 
-## Gamerules (World rules in the menu)
+## World rules
 
-| Rule | Default idea |
-| --- | --- |
-| `sewvAmbientSpawns` | Master switch for ambient events and garrisons. Spawn eggs and `/sewv spawn` still work. |
-| `sewvRuSpawns` / `sewvUsSpawns` / `sewvPmcAmbientSpawns` | Per-faction ambient |
-| `canMobsDamageVehicles` | Mob damage to vehicles |
+These are gamerules, also shown in the settings menu.
 
-Whether ground vehicles and helicopters show up inside events used to be a gamerule. It is a setting now: **Ground Vehicles In Events** and **Helicopters In Events**.
+| Rule                                                   | What it does                                                                                                                 |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `sewvAmbientSpawns`                                    | Master switch for everything that spawns on its own: events, garrisons, camp crews. Spawn eggs and `/sewv spawn` still work. |
+| `sewvRuSpawns`, `sewvUsSpawns`, `sewvPmcAmbientSpawns` | The same, per faction.                                                                                                       |
+| `canMobsDamageVehicles`                                | Whether mobs can damage vehicles.                                                                                            |
+
+Whether ground vehicles, helicopters and planes show up in events are settings, not gamerules: **Ground Vehicles In Events**, **Helicopters In Events** and **Planes In Events**.
 
 ***
 
-## Pools, armor, loadouts
+## Pools, armor and loadouts
 
-`/sewv pool` (or **Tools > Vehicle Pools**) is the per-world list of what each faction can spawn.
+`/sewv pool` (or **Tools**, then **Vehicle Pools**) is the per-world list of what each faction can spawn, in these categories: **Ground**, **Surface**, **Rotor**, **Planes**, **TOW / AT**, **Mortars**, **Grenades** and **Mines**. Grenades and mines are items the soldiers carry, not things that spawn on their own.
 
-Categories: **Ground**, **Surface**, **Rotor**, **Planes**, **TOW / AT**, **Mortars**, **Grenades**. Grenades are item ids for on-foot throws. They are not a spawn type.
+Spawns work through the whole list before repeating anything, so with eight tanks in a pool you see all eight before the first one comes back.
 
-The left rail has pack presets (Superb Warfare, Limitless Vehicles, DragonRise Modern and Historical, others that are detected). **None / Add / Replace** picks how a preset lands on the current list.
+The left side has pack presets (Superb Warfare, Frontline Combat Pack, Limitless Vehicles, DragonRise Modern and Historical, and others that are detected). **None / Add / Replace** decides whether a preset adds to the current list or replaces it.
 
-`/sewv pool misc` is the name-hint lists plus **Armor RU / Armor US / Armor PMC**. Each id goes in the slot that item already uses, and only if that slot is empty. If a faction list holds two pieces from a known set, the mod will try to issue the matching set instead of a random mix. Commanders keep their own uniform.
+`/sewv pool misc` holds the name clues that tell the mod which vehicles are IFVs, troop carriers, anti-air, missile systems or artillery, and which aircraft weapons are missiles, bombs, rockets or guns. It also holds **RU / US / PMC Armor**: each piece goes on whichever slot it belongs to, and only if that slot is empty. Pieces for the same slot are alternatives picked at random.
 
-`/sewv pool weapons` is the SEM loadout editor. Export per faction if you want a file.
+`/sewv pool weapons` is the soldier loadout editor, with an export per faction if you want a file.
+
+There is also a **Vehicle Pool Clipboard** item for operators that opens the same editor.
+
+***
+
+## Target priority
+
+`/sewv targetpriority` (or **Tools**, then **Target Priority**) sets who each faction shoots first. Every faction has two lists:
+
+* **Priority**: targets in order, top row first. A target lower down still wins when it is much closer; **Target Priority Weight** sets how much closer. Anything not listed comes last.
+* **Excluded**: never targeted. Soldiers, players and crewed vehicles always follow faction rules, so they cannot be excluded.
+
+A row can be a single entity, a whole mod (`@modid`), a mob category (`cat:`), a tag (`#`) or one of the built-in groups: **Hard armour**, **Light armour**, **Unarmoured vehicles**, **Emplacements**, **Aircraft**, **Heavy creatures**, **Troops** and **Players**. The armour groups are judged by the shooter's own weapons, so "hard armour" means a vehicle its machine gun cannot scratch. A row shown in yellow matches nothing installed right now and starts working once that mod is added.
+
+By default Tripods and the nastiest Spore creatures come first, then armour, other vehicles, emplacements and big creatures, then troops and players, then aircraft. Direct orders, returning fire and fire missions still come before the list.
 
 ***
 
 ## A slow server?
 
-The mod can get heavy. If you are not using a feature, turn it off.
+The mod can get heavy in big fights. If you do not use a feature, turn it off.
 
-* Keep **Distance AI Throttling** on (the default). Soldiers far from every player think less often. Inside 128 blocks they run at full rate, past 256 they run slowest. Distant fights play out a bit slower for both sides, which nobody is around to notice anyway. Mounted crews, your PMCs, mortar crews and anybody boarding or escorting are never throttled, and a throttled soldier wakes up to full rate the moment it gets hurt or spots someone new.
-* Turn off command system / platoon if you do not use coordinated plays.
-* Raise the map sync interval. Turn off map infantry markers if you do not need them.
-* Raise vehicle target-scan intervals.
-* Disable unused world events. Easy Mode does a lot of this in one click.
-* Turn off mortar / heli / plane chunk loading if you do not need long-range sim. If you keep it, the **Chunk tickets** settings already drop a ticket while a player is close enough to keep that chunk running, and let a circling aircraft hold onto the chunk it just left instead of loading and saving it again every pass.
-* On flat or open maps, set `enableLadderFallback = false` in `config/sem-common.toml`. Simple Enemy Mod's ladder searches get expensive in big battles. The mod prints this tip in chat when you join while it is still on (turn off **Join Lag Tip** if it bugs you).
+* Keep **Unit AI LOD** on (the default). Soldiers far from every player think less often: full rate within 128 blocks, slowest past 256. Distant fights play out a little slower for both sides, which nobody is around to notice. Vehicle crews, your PMCs, mortar crews and anyone boarding or escorting are never slowed, and a slowed soldier wakes up the moment it gets hurt or spots someone new.
+* Turn off the command system or platoons if you do not use coordinated plays.
+* Raise the map sync interval, and turn off map infantry markers if you do not need them.
+* Raise the vehicle target scan interval.
+* On the client, **Embeddium** also skips drawing soldiers and vehicles hidden behind terrain (on by default, in the Compat settings).
+* Disable world events you do not care about. Easy Mode does a lot of this in one click.
+* Turn off mortar, helicopter, plane or artillery chunk loading if you do not need long-range missions to keep running. If you keep it, the **Chunk tickets** settings already skip it while a player is close enough to keep the chunk running anyway.
+* On flat or open maps, set `enableLadderFallback = false` in `config/sem-common.toml`. Simple Enemy Mod's ladder search gets expensive in big battles. The mod reminds you in chat when you join while it is on (turn off **Join Lag Tip** to stop that).
 
 ***
 
 ## Related
 
-- [[Home]] for “config will not save”
+- [[Home]] for "my settings will not stick"
 - [[Commands]] for `/sewv debug StartConfigFix` and `dump`
-- [[World Events]] for which switches gate which fights
-- [[Getting Started]] for the first-session grace window
+- [[World Events]] for which switches control which fights
+- [[Spawn Zones and Radar]] for zone settings
