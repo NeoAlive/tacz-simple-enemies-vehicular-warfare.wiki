@@ -1,78 +1,77 @@
 # Emplacements and Radio
 
-Mortars and TOWs shoot farther than a soldier can see. Fire missions exist so someone with a radio (you, or another PMC) can point them at a target they could never spot alone.
+Mortars, artillery and TOWs reach much farther than a soldier can see. Fire missions let someone with a radio (you, or a PMC Commander) point them at targets they could never spot on their own.
 
 ***
 
-## Handheld Radio
+## Calling a fire mission
 
-Pick a **frequency**. There are four:
+Use the **Handheld Radio** to open its panel and pick a band:
 
-| Frequency | Calls |
-| --- | --- |
-| **MORTAR** | Tube mortars and vehicle mortars |
-| **TOW** | TOW launchers. Entity mode only. |
-| **ARTILLERY** | Vehicle artillery (the big self-propelled guns) |
-| **AIR** | Planes in range |
+| Band          | Who answers                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| **MORTAR**    | Mortar crews, on foot or in vehicle-mounted mortars, plus rocket launcher emplacements in the mortar pool |
+| **TOW**       | TOW crews                                                                                                 |
+| **ARTILLERY** | Self-propelled guns                                                                                       |
+| **AIR**       | Friendly planes already in the air                                                                        |
 
-Then pick a target mode:
+For mortars you can set a **delay** before the first rounds. For aircraft you can pick the ordnance (**Bomb**, **Cannon**, **Guided**) or leave it on **Auto**.
 
-| Mode | Use |
-| --- | --- |
-| **ENTITY** | A living target the mission can track |
-| **POSITION** | A block on the ground. Mortar, artillery, and air. |
-| **DELAY** | Wait before firing. Mortar only. |
-| **ORDNANCE** | Pick the munition for air, or leave AUTO |
+Then aim and press **Call Mission**. Whatever is under your crosshair becomes the target. Aim at a soldier or vehicle and the crews track it; aim at the ground and they shell that spot. A TOW can only be sent at a soldier or vehicle. The radio reaches about 768 blocks by default.
 
-Press **Call Mission**. Follow the action-bar text. Sneak-use cancels. Hold **Z** with the radio in hand to zoom. Scroll to zoom in and out.
+Sneak and use the radio to call everyone off. **Cancel** on the wheel with nothing selected does the same.
 
-If you hand the radio to a PMC, that unit will call nearby support on its own.
-
-The Quick Command Wheel has a **Support** wedge that fires the same missions without opening the radio screen. You still need the radio in your inventory. Hover **Mortar Shelling** and **Ctrl + scroll** to change the delay.
+The wheel's **Support** group calls the same missions without opening the panel, as long as a radio is somewhere in your inventory. See [[Quick Command Wheel]].
 
 ***
 
 ## Mortars
 
-A mortar has no seats. The crew stands beside it. PMC crews load shells from their inventory, so keep them stocked. RU and US crews are issued ammo and do not run dry the same way.
+A mortar has no seats, so the crew stands beside it. PMC crews load shells from their own inventory, so keep them stocked. RU and US crews are issued shells and do not run dry.
 
-Very close targets are refused. Inside about **40** blocks the crew switches to their gun instead of sitting on a tube that cannot depress. They keep the mortar claimed and come back to it when the threat walks off.
+A mortar cannot hit anything close. When an enemy gets within about 40 blocks the crew picks up their rifles instead of standing at a tube that cannot reach, then goes back to the mortar once the threat is gone.
 
-An optional setting keeps the chunks loaded so a long-range mission still ticks after you walk away.
+Mortar crews keep their chunks loaded during a mission so long-range shelling carries on after you walk away. That can be turned off.
 
-**Emplacement pads** sit under a mortar or a TOW and feed them extra ammo. Drop a hopper on the pad if you want it topped up without you standing there.
+**Emplacement pads** go under a mortar or a TOW and hold extra ammo for it. Put a hopper on the pad to keep it topped up.
 
 ***
 
 ## TOWs
 
-A TOW is a normal crewed launcher. Board it like any other vehicle. The crew reloads from their own pockets (PMC) or from issued ammo (RU/US). They prefer vehicles as targets so they do not dump a missile into a lone rifleman. Thank me later.
+A TOW is a launcher with a seat. Board it like any vehicle. The crew reloads from their pockets (PMC) or from issued missiles (RU and US). They prefer vehicles as targets so they do not waste a missile on a lone rifleman. Thank me later.
+
+AI gunners aim straight at the target and steer the missile all the way in.
 
 ***
 
 ## Artillery
 
-Self-propelled guns answer the **ARTILLERY** band. Entity lock and a map grid both work. The crew lays the tube and fires. Some shots use a lighter charge so the shell can land closer than a full bag would allow.
+Self-propelled guns answer the **ARTILLERY** band, against a target or a spot on the map. The crew lays the gun and fires, often with a lighter charge so shells drop in from a steep angle instead of flying flat.
 
-You need an actual artillery crew in range. A radio with nobody answering is just a brick.
+A battery on a target mission remembers it across a save and reload. If the target does not show up within half a minute of loading back in, the crew gives up and goes back to Free Fire.
 
-A battery on an entity mission remembers its target across a save and reload. If the target does not show up within half a minute of loading back in, the crew gives up and goes back to Free Fire instead of standing there forever.
-
-To call it all off, sneak-use the radio, or hit **Cancel** on the wheel with nothing selected. Cancel stands down every fire mission you called within radio range, mortars and artillery included.
+Self-propelled guns like the PLZ-05 are still ground vehicles, so they go in the **Ground** pool like any tank.
 
 ***
 
 ## Air support
 
-**AIR** looks for a friendly plane already flying nearby. It is not a magic airstrike from the sky. If nobody is airborne, nothing comes.
+**AIR** looks for a friendly plane already flying nearby. It is not a magic airstrike from the sky: if nobody is airborne, nothing comes. A plane set to **Fighter** on the wheel will not answer ground support calls.
 
-Ordnance mode picks the load. AUTO lets the pilot choose.
+***
+
+## Setting up and packing up
+
+PMCs carrying a packed mortar or TOW can set it down for you. **Deploy Equipment** on the wheel's Land group places it on flat open ground facing the enemy, and can have them crew it straight away.
+
+**Scavenge** works the other way: your units pack up unmanned mortars and TOWs they find into items they can carry. They never touch an emplacement that is locked or someone else's.
 
 ***
 
 ## Related
 
-- [[PMC Units]] for the radio UI and the Support wedge
-- [[Vehicles and Crew]] for the hulls that carry these guns
+- [[Quick Command Wheel]] for the Support group and Deploy Equipment
+- [[PMC Units]] for the rest of the radio
+- [[Vehicles and Crew]] for the vehicles that carry these guns
 - [[World Events]] for mortar shelling of player homes
-- [[Configuration]] for timing and shell item ids
