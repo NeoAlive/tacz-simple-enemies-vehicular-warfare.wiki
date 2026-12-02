@@ -1,46 +1,48 @@
 # Forward Operating Base
 
-A **Forward Operating Base (FOB)** is your private survival base you can use to tell your PMC units where your base is. (it has nothing to do with the invasion game mode). You can put it anywhere but is only One per player.
+A **Forward Operating Base (FOB)** is your own survival base that can defend itself. It is not an invasion capture point. You can put it anywhere, one per player.
 
-The blocks sit in the Combined Arms creative tab. This system is still getting tuned, so save before you lean on it for a long session.
+The blocks are in the Combined Arms creative tab. This system is still being tuned, so save before you lean on it for a long session.
 
 ***
 
 ## Pieces
 
-| Piece | Description |
+| Piece | What it does |
 | --- | --- |
-| **Quarters Bench** | The main block. Creates the FOB and holds the roster. Craft with a book and a lectern. |
-| **Parking Field** | Which vehicles belong to the FOB, so infantry can grab them when things go loud. |
-| **Ammo Stockpile** | Stationed units pull ammo from here. |
+| **Quarters Bench** | The heart of the FOB. Placing it creates the base, and it holds the roster. Crafted from four books around a lectern. |
+| **Parking Field** | Where the FOB's vehicles park. Right-click it to choose which vehicles belong to the base. |
+| **Ammo Stockpile** | A 72-slot chest your stationed units restock from. Only you can open it. |
 
 ***
 
 ## Setup
 
-1. Pick a large area. Place a **Quarters Bench**. That creates your FOB.
-2. Place a **Parking Field** and an **Ammo Stockpile** close to the bench. Default reach is about 50 blocks. Only the owner can place or break FOB pieces.
-3. Open the bench and press **Check Layout**. Both extra blocks have to sit inside the area. Your FOB cannot overlap another player's.
+1. Pick a large area and place the **Quarters Bench**. The base is a square about 50 blocks across, centred on the bench.
+2. Place a **Parking Field** and an **Ammo Stockpile** inside that area. Only the owner can place or break FOB pieces.
+3. Open the bench and press **Check Layout**. Both pieces have to be inside the area, and your FOB cannot overlap another player's.
 
 ***
 
-## How to use
+## How to use it
 
-Assign owned **PMC infantry** that are already inside the FOB. Assign vehicles on the parking screen. Toggle **FOB Command: ON**. Those units stop waiting on you. They resupply, they guard, they wander the sector.
+On the bench, add the PMCs you want stationed here (they have to be inside the base when you add them). On the Parking Field, add the vehicles. Then switch **FOB Command: ON**.
 
-When a threat comes nearby the alarm plays and they scramble into the parked vehicles. After the fight they park and go back to patrolling.
+From then on those units stop waiting for you. They guard the base, patrol it, restock from the stockpile, and park the assigned vehicles.
 
-If they run dry while still under FOB command they restock from the stockpile. **Quick Refill** on the wheel does the same job in a hurry. **Periodic Refill** on the bench is the automatic version (tick interval, 0 is off).
+When enemies come close the alarm sounds and the garrison **scrambles**: infantry runs to the empty assigned vehicles, crewed ones go out to fight, and everyone else takes up the defence. The base watches a wider area than its own footprint, so it reacts while the enemy is still on the approach. Afterwards the units who boarded for the scramble climb out and go back to patrolling.
 
-If your people are far away, **Route to FOB** on the wheel (Land wedge) sends them home to park and resume. The bench has the same button.
+**Periodic Refill** on the bench sends stationed infantry to the stockpile every so often to top up ammo their guns use (the number is in ticks, 20 per second, and 0 turns it off). Vehicles parked at the base restock on their own.
 
-A unit under FOB command will refuse regular orders until you turn command off at the bench. That is the trade. You get a base that runs itself. You lose the micromanagement.
+If your people are far away, **Route Vehicles to FOB** on the bench, or **Route to FOB** on the wheel, sends them home. **Test Alarm** lets you hear the siren without a war.
+
+Units under FOB command ignore your normal orders until you switch command off at the bench. That is the trade: a base that runs itself, in exchange for not micromanaging it.
 
 ***
 
 ## Related
 
-- [[PMC Units]] for Route to FOB on the wheel
+- [[Quick Command Wheel]] for Route to FOB and Scavenge
 - [[Configuration]] for FOB size and threat settings
-- [[Territory and Advance]] if you wanted map claiming instead of a backyard base
-- [[Commands]] if something gets stuck
+- [[Territory and Advance]] if you wanted to claim land instead of holding a backyard
+- [[Spawn Zones and Radar]] to keep enemies from spawning on top of your base
