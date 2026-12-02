@@ -1,88 +1,93 @@
 # Compat and Addons
 
-| Mod | What you get |
-| --- | --- |
-| **Xaero's World Map** | Markers, map orders, cruise routes. Strongly recommended. With OpenPAC, also unlocks [[Territory and Advance]]. |
-| **Open Parties and Claims** | Claims, diplomacy, Sweep and Claim, the territory panel. |
-| **PlayerRevive** | Downed players and PMCs. Revive Call on the wheel. |
-| **Berezka** + `berezka_api` | Army camps that can spawn crewed vehicles. |
-| **Limitless Vehicles** | Whilst the project is based on SBW, LV is also included in basic compatibility. |
-| **Neo Arms** | Aircraft carrier flight ops. See [[Runway Blocks]]. |
-| **Komodo** | Smoother Superb Warfare vehicle rendering. Parked AI crews can go idle on the GPU. |
-| **Coltan + GemRender** | W.I.P compat reserved to Discord Testers and dev, draw path that gains at LEAST 30% more FPS |
-| **Configured** | Extra config UI if you like that style. Combined Arms already has its own menu. |
-| **Enhanced Falling Trees** | Vehicles knock whole trees instead of eating a trunk and stopping. |
-| **Corpse** | Dead units leave a lootable body when that mod is present. |
-| **MineColonies** | A few tweaks related to events and targeting |
+None of these are required. Each one adds something when it is installed.
 
-Superb Warfare vehicle packs (`fcp`, `mcsp`, `vvp`, `ashvehicle`, and friends) work if they do not rewrite how vehicles behave. Add their ids with `/sewv pool`. Combined Arms will not invent them for you.
+| Mod                                                 | What you get                                                                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Xaero's World Map**                               | Markers, orders from the map, cruise routes, pathways. Strongly recommended. See [[World Map]].                                                  |
+| **Xaero's Minimap**                                 | The same markers on your minimap.                                                                                                                |
+| **Open Parties and Claims**                         | Party diplomacy, and with Xaero's World Map the [[Territory and Advance]] tools. Scavenging units respect claims.                                |
+| **PlayerRevive**                                    | You and your PMCs get knocked down instead of dying. Adds **Revive Call** to the wheel.                                                          |
+| **First Aid**                                       | Fixes a clash with PlayerRevive, so being revived in singleplayer no longer kills you.                                                           |
+| **Simple Voice Chat**                               | Talk to allies over the Handheld Radio, on the same net.                                                                                         |
+| **VoskLib**                                         | Voice orders with push to talk, recognised offline. See [[Quick Command Wheel]].                                                                 |
+| **Berezka** with `berezka_api`                      | Army and PMC camps can field crewed vehicles.                                                                                                    |
+| **Limitless Vehicles** (0.6.0+)                     | Its vehicles join the spawn pools and can be crewed. See below.                                                                                  |
+| **Frontline Combat Pack** (2.0.0+ for 0.1.8 and up) | Its vehicles are fully crewable, including its engine start-up and fuel. See [[Vehicles and Crew]].                                              |
+| **Neo Arms**                                        | Aircraft carrier flight ops. See [[Runway Blocks]]. (this pack is unreleased to the public)                                                      |
+| **Enhanced Falling Trees**                          | Vehicles knock down whole trees instead of stopping at every trunk.                                                                              |
+| **Corpse**                                          | Dead soldiers leave a lootable body. Old bodies are cleared after a while and past a cap per dimension. Scavenge searches bodies too.            |
+| **MineColonies**                                    | Colony guards leave your PMCs alone, events stay out of colony land, citizens react to being shot by vehicles, and raid nights can bring armour. |
+| **Tripod Invasion**                                 | RU and US actually fight the tripods. See below.                                                                                                 |
+| **Spore** and **Phayriosis Two**                    | Soldiers rank those mods' creatures above ordinary monsters, so they shoot the dangerous ones first.                                             |
+| **Komodo**                                          | Faster Superb Warfare vehicle rendering. Parked AI-crewed vehicles can rest on the GPU like empty ones.                                          |
+| **Coltan + GemRender**                              | A different, faster renderer for Superb Warfare vehicles and armor. Use this or Komodo, not both.                                                |
+| **Embeddium**                                       | Soldiers and vehicles hidden behind terrain are no longer drawn.                                                                                 |
+| **EntityCulling**                                   | Works alongside it, and never hides a unit you have selected.                                                                                    |
+| **TaCZ:Accel**                                      | Supported. Combined Arms steps back from its own TaCZ render tweaks so the two do not clash.                                                    |
 
-NOTE: **Doggie's New Vehicle** hulls cannot take NPC crews due to a technical limitation which is why Board orders refuse them. You can still drive those yourself of course.
+Superb Warfare vehicle packs (`fcp`, `mcsp`, `vvp`, `ashvehicle` and others) work as long as they do not rewrite how vehicles behave compared to SBW. Add their vehicles to the pools with `/sewv pool`. Some packs have a ready-made preset in the pool editor: Frontline Combat Pack, Ultima Ratio, Neo Arms, Limitless Vehicles, and DragonRise: Reforge, which is split into Modern and Historical so you do not get a Tiger parked next to an Abrams.
 
-***
-
-## Xaero's World Map
-
-Install it and you get reach. Orders from the map, markers that stay when the vehicle is outside your view distance, cruise routes you plot by clicking.
-
-### Markers
-
-* Your owned crewed vehicles show as **OWN** even when far away.
-* Hostile and friendly hulls appear when spotted (near you, or near one of your own crews).
-* Mortars show when a crew has claimed them.
-* FOB command posts can show.
-* Cleared helipads and runways can show.
-
-Symbols stay upright. A short line on the icon is the heading. If fog of war is on, a distant contact starts as **Unknown** until your people get a better look.
-
-Toggle drawing with **]** (default).
-
-Right-click an owned marker for move, hold, free fire, cease fire, takeoff, patrol, search. Cruise is a plotted route: left-click lays nodes, right-click drops the nearest one, then confirm. A cruise is the one job a contact does not steal. They fight from the route.
-
-See [[Territory and Advance]] for the frontline panel.
-
-***
-
-## Berezka
-
-Supported in the latest versions, as long as `berezka_api` is installed and **structure vehicles** are on.
-
-Matching camps can spawn crewed, fuelled ground vehicles **outside** the building. PMC structures get ownerless PMC defenders if ambient PMC spawns are on. The count grows with world age up to a cap.
-
-Grace period and the ambient spawn switch both block this. Easy Mode also affects this.
+**Doggie's New Vehicle** vehicles cannot take NPC crews, so board orders refuse them. You can still drive them yourself. With it installed, the TaCZ damage scaling against vehicles is switched off.
 
 ***
 
 ## Limitless Vehicles
 
-Ids go in the regular **ground / surface / rotor** pools. There is a pack preset that fills the 0.6.0 set.
+Its vehicles go in the regular ground, surface and rotor pools like any other.
 
-LV use is supported but not recommended since it has not been tested, do not expect great things.
+Crews drive and shoot the ground vehicles, the boats and the helicopters. They follow PMC move orders, and RU and US crews chase targets. What they do not get: the tactical ground AI, IFV squad drops, FOB routing, patrols and idle wander, tow recovery, plane crews or drones.
+
+Fine as extra vehicles. Do not expect a T-90's full personality.
+
+***
+
+## Berezka
+
+Needs `berezka_api` and **Structure Vehicles** turned on. Matching army camps field crewed, fuelled ground vehicles outside their buildings, and PMC camps get ownerless PMC defenders if ambient PMC spawns are on. The number of vehicles grows with the age of the world, up to a cap.
+
+The grace period, the ambient spawn switch and Easy Mode all apply.
 
 ***
 
 ## PlayerRevive
 
-Install it if you want bleed-out instead of instant death for PMCs. RU and US still die normally. While you are downed, open the wheel **General** wedge and use **Revive Call**.
+PMCs bleed out instead of dying at once, and you or another PMC can revive them. Your PMCs also come to revive you. RU and US soldiers still die normally. While you are down, the wheel's **General** group has **Revive Call** to send the nearest PMC.
+
+In singleplayer this needs **PMC Revive Force Singleplayer** turned on.
 
 ***
 
 ## Diplomacy
 
-With OpenPAC you can mark other players' PMC companies as ally or enemy:
+Diplomacy decides whether PMC companies shoot each other. It works between **players**, and with Open Parties and Claims also between **parties**. You do not need OpenPAC just to ally with another player.
 
 ```
 /sewv diplomacy list
-/sewv diplomacy add <ally|enemy> <faction…>
-/sewv diplomacy remove <faction…>
+/sewv diplomacy add <ally|enemy> player <name>
+/sewv diplomacy add <ally|enemy> faction <party>
+/sewv diplomacy remove player <name>
+/sewv diplomacy remove faction <party>
+/sewv diplomacy pair <ally|enemy|neutral> <player|faction> <a> <player|faction> <b>
 ```
+
+`add` and `remove` are always about you, so run them as a player. `pair` sets any two names against each other and works from the console, which is handy for setting up a server; `neutral` clears a pair. By default these need operator permission, which the server can turn off.
+
+If the server turns on **Vehicle sharing with allies**, allied players can use each other's vehicles, but only once both of you have declared the alliance. Scoreboard teammates always share. See [[Vehicles and Crew]].
+
+During an [[Invasion Mode|invasion]] match, teammates are allies and enemy teams are enemies whatever you set here.
+
+***
+
+## Tripod Invasion
+
+RU and US treat a tripod as the most important thing on the field. They can shoot through its shield (their rounds still hit the shield, which is how it is meant to be worn down), and they keep their distance: a unit closer than **70** blocks backs off and fights from beyond that, leaving any fixed weapon it was sitting on. If a tripod walks over a crew, or the shield rebuilds around one, that crew can drive out through the shield instead of grinding against an invisible wall forever. It still cannot get back in from outside. Players are not affected. The standoff distance has its own setting.
 
 ***
 
 ## Related
 
 - [[Getting Started]]
-- [[PMC Units]] for the terminal and the wheel
+- [[World Map]] for everything Xaero
 - [[Territory and Advance]] for the map table
-- [[Forward Operating Base]] for the FOB marker
-- [[Configuration]] for map sync and the compat toggles
+- [[Configuration]] for the compat toggles
